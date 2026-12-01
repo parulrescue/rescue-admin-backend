@@ -1,5 +1,6 @@
 import { Table, Column, Model, DataType, ForeignKey, BelongsTo } from "sequelize-typescript";
 import { AdminUser } from "../auth/admin-user.model";
+import { LedgerCategory } from "./ledger-category.model";
 
 @Table({ tableName: "ledger", timestamps: true })
 export class Ledger extends Model {
@@ -12,8 +13,17 @@ export class Ledger extends Model {
   @Column({ type: DataType.DECIMAL(12, 2), allowNull: false })
   amount!: number;
 
-  @Column({ type: DataType.STRING(100), allowNull: true })
-  category!: string | null;
+  // Required at API level, nullable in DB (legacy rows / deleted categories)
+  @ForeignKey(() => LedgerCategory)
+  @Column({ type: DataType.INTEGER, allowNull: true })
+  category_id!: number | null;
+
+  @BelongsTo(() => LedgerCategory, { foreignKey: "category_id", as: "category", constraints: false })
+  category?: LedgerCategory;
+
+  // Required at API level, nullable in DB (legacy rows)
+  @Column({ type: DataType.DATEONLY, allowNull: true, defaultValue: null })
+  entry_date!: string | null;
 
   @Column({ type: DataType.TEXT, allowNull: true })
   description!: string | null;

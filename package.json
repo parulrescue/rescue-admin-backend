@@ -8,6 +8,7 @@
     "build": "rimraf dist && tsc",
     "start": "node dist/server.js",
     "db:sync": "tsx src/db/sync.ts",
+    "db:migrate:ledger-categories": "tsx src/db/migrations/20261201-ledger-categories.ts",
     "lint:types": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {

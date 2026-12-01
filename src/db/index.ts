@@ -14,7 +14,9 @@ import { RescueImage } from "./models/rescue/rescue-image.model";
 import { RescuePerson } from "./models/rescue/rescue-person.model";
 import { ToAddress } from "./models/rescue/to-address.model";
 import { Ledger } from "./models/ledger/ledger.model";
+import { LedgerCategory } from "./models/ledger/ledger-category.model";
 import { LogExport } from "./models/logs/log-export.model";
+import { AppSetting } from "./models/settings/app-setting.model";
 
 export const sequelize = new Sequelize({
   host: config.database.host,
@@ -37,7 +39,7 @@ export const sequelize = new Sequelize({
     User, AdminUser, Session, PasswordResetToken,
     Permission, AdminPermission,
     Animal, Rescue, RescueImage, RescuePerson, ToAddress,
-    Ledger, LogExport,
+    Ledger, LedgerCategory, LogExport, AppSetting,
   ],
 });
 

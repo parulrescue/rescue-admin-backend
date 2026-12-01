@@ -12,7 +12,7 @@ const ListQuerySchema = z.object({
   limit: z.string().default("20").transform(Number),
   type: z.enum(["credit", "debit"]).optional(),
   search: z.string().optional(),
-  category: z.string().optional(),
+  category_id: z.string().regex(/^\d+$/).transform(Number).optional(),
   date_from: z.string().optional(),
   date_to: z.string().optional(),
 });
@@ -20,7 +20,8 @@ const ListQuerySchema = z.object({
 const CreateLedgerSchema = z.object({
   type: z.enum(["credit", "debit"]),
   amount: z.number().positive("Amount must be positive"),
-  category: z.string().max(100).optional().nullable(),
+  category_id: z.number().int().positive("Category is required"),
+  entry_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Date must be YYYY-MM-DD"),
   description: z.string().optional().nullable(),
   reference_id: z.string().max(100).optional().nullable(),
 });
@@ -28,7 +29,8 @@ const CreateLedgerSchema = z.object({
 const UpdateLedgerSchema = z.object({
   type: z.enum(["credit", "debit"]).optional(),
   amount: z.number().positive().optional(),
-  category: z.string().max(100).optional().nullable(),
+  category_id: z.number().int().positive().optional(),
+  entry_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Date must be YYYY-MM-DD").optional(),
   description: z.string().optional().nullable(),
   reference_id: z.string().max(100).optional().nullable(),
 });
@@ -89,7 +91,7 @@ const deleteLedgerEntryHandler = async (req: FastifyRequest, res: FastifyReply) 
 
 export const ledgerRoutes: FastifyPluginAsync = async (app) => {
   app.get("/", { preHandler: [authenticate, requirePermission("ledger_view"), validate(ListQuerySchema, "query")] }, listLedgerEntriesHandler);
-  app.get("/summary", { preHandler: [authenticate, requirePermission("ledger_view")] }, getLedgerSummaryHandler);
+  app.get("/summary", { preHandler: [authenticate, requirePermission("ledger_view"), validate(ListQuerySchema.partial(), "query")] }, getLedgerSummaryHandler);
   app.post("/", { preHandler: [authenticate, requirePermission("ledger_create")] }, createLedgerEntryHandler);
   app.put("/:id", { preHandler: [authenticate, requirePermission("ledger_update"), validate(IdParamSchema, "params")] }, updateLedgerEntryHandler);
   app.delete("/:id", { preHandler: [authenticate, requirePermission("ledger_delete"), validate(IdParamSchema, "params")] }, deleteLedgerEntryHandler);

@@ -3,6 +3,7 @@ import { Op } from "sequelize";
 import { User } from "../../db/models/auth/user.model";
 import { Rescue } from "../../db/models/rescue/rescue.model";
 import { Ledger } from "../../db/models/ledger/ledger.model";
+import { LedgerCategory } from "../../db/models/ledger/ledger-category.model";
 import { success, error } from "../../shared/http/response";
 import { HttpStatus } from "../../shared/http/status";
 import { sequelize } from "../../db";
@@ -35,10 +36,12 @@ export async function getDashboardStats(req: FastifyRequest) {
 
     // Recent 5 ledger entries
     const recentLedger = await Ledger.findAll({
-      attributes: ["id", "type", "amount", "category", "createdAt"],
+      attributes: ["id", "type", "amount", "entry_date", "createdAt"],
+      include: [{ model: LedgerCategory, as: "category", attributes: ["id", "name"] }],
       order: [["createdAt", "DESC"]],
       limit: 5,
       raw: true,
+      nest: true,
     });
 
     return success("Dashboard stats fetched", {

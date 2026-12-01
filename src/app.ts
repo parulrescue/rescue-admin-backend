@@ -23,9 +23,11 @@ import { rescueRoutes } from "./modules/rescue/routes";
 import { animalRoutes } from "./modules/animal/routes";
 import { toAddressRoutes } from "./modules/to-address/routes";
 import { ledgerRoutes } from "./modules/ledger/routes";
+import { ledgerCategoryRoutes } from "./modules/ledger-category/routes";
 import { dashboardRoutes } from "./modules/dashboard/routes";
 import { logExportRoutes } from "./modules/log-export/routes";
 import { fileRoutes } from "./modules/file/routes";
+import { settingsRoutes } from "./modules/settings/routes";
 
 // logger + env
 import { createFileLogger } from "./logger/pino";
@@ -130,7 +132,9 @@ export async function buildApp() {
     app.register(animalRoutes, { prefix: "/api/v1/animals" });
     app.register(toAddressRoutes, { prefix: "/api/v1/to-addresses" });
     app.register(ledgerRoutes, { prefix: "/api/v1/ledger" });
+    app.register(ledgerCategoryRoutes, { prefix: "/api/v1/ledger-categories" });
     app.register(dashboardRoutes, { prefix: "/api/v1/dashboard" });
+    app.register(settingsRoutes, { prefix: "/api/v1/settings" });
     app.register(logExportRoutes, { prefix: "/api/logs" });
 
     // Keep-alive ping every 15 seconds to prevent Render cold starts
