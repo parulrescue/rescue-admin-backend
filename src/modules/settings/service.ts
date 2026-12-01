@@ -47,13 +47,3 @@ export async function updateLogo(req: FastifyRequest) {
   return success("Logo updated", await logoPayload());
 }
 
-export async function resetLogo(_req: FastifyRequest) {
-  const previous = await getSetting(SETTING_KEYS.LOGO_URL);
-  await setSetting(SETTING_KEYS.LOGO_URL, null);
-  if (previous.value) {
-    try { deleteFile(previous.value); } catch { }
-  }
-
-  return success("Logo reset to default", await logoPayload());
-}
-
